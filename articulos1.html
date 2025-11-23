@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos de Álgebra 2</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Calculadora Interpolacion Lineal</h1>
+        <nav><a href="index.html">⬅ Volver al inicio</a></nav>
+        <section class="concepto">
+            <h2>Fundamentos de la Interpolación Lineal</h2>
+            <p>La interpolación lineal es el método más simple para estimar un valor desconocido entre dos puntos
+                conocidos. Asume que el comportamiento entre estos puntos es lineal, es decir, puede representarse con
+                una recta.</p>
+
+            <p>Dado dos puntos <strong>(x₀, y₀)</strong> y <strong>(x₁, y₁)</strong>, donde <strong>y₀ = f(x₀)</strong>
+                y <strong>y₁ = f(x₁)</strong>, se estima el valor de <strong>y = f(x)</strong> para un punto intermedio
+                <strong>x</strong> tal que <strong>x₀ &lt; x &lt; x₁</strong>.
+            </p>
+
+            <p>La fórmula se deriva usando la pendiente de la recta que pasa por los dos puntos:</p>
+
+            <ul>
+                <li><strong>Pendiente:</strong> \( m = \frac{y₁ - y₀}{x₁ - x₀} \)</li>
+                <li><strong>Ecuación de la recta:</strong> \( y - y₀ = m(x - x₀) \)</li>
+                <li><strong>Fórmula final:</strong> \( \hat{y} = y₀ + \frac{(x - x₀)}{(x₁ - x₀)} \cdot (y₁ - y₀) \)</li>
+            </ul>
+        </section>
+
+    </header>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" defer></script>
+</body>
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Interpolación Lineal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Interpolación Lineal</h1>
+        <p>Calcula el valor interpolado paso a paso</p>
+    </header>
+
+    <main class="calc">
+        <div class="inputs">
+            <label>x₀ <input type="number" id="x0" step="any"></label>
+            <label>y₀ <input type="number" id="y0" step="any"></label>
+            <label>x₁ <input type="number" id="x1" step="any"></label>
+            <label>y₁ <input type="number" id="y1" step="any"></label>
+            <label>x <input type="number" id="x" step="any"></label>
+            <button id="resolver">Interpolar</button>
+        </div>
+
+        <section class="resultado">
+            <h2>Solución paso a paso</h2>
+            <div id="pasos"></div>
+            <div id="final" class="final"></div>
+        </section>
+    </main>
+
+    <script src="interpolacion.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interpolación de Lagrange</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- MathJax para fórmulas -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Interpolación de Lagrange</h1>
+        <p>Construye el polinomio y evalúalo en el valor de x que elijas</p>
+    </header>
+
+    <section class="concepto">
+        <h2>Fundamentos</h2>
+        <p>
+            El polinomio de Lagrange se construye como:
+
+
+            \[P(x) = \sum_{i=0}^{n-1} y_i \cdot L_i(x)\]
+
+
+            donde cada \(L_i(x)\) es:
+
+
+            \[L_i(x) = \prod_{\substack{j=0 \\ j \neq i}}^{n-1} \frac{x - x_j}{x_i - x_j}\]
+
+
+        </p>
+    </section>
+
+    <main class="calc">
+        <div class="inputs">
+            <h3>Ingresa los puntos</h3>
+            <p>Formato: x,y (uno por línea)</p>
+            <textarea id="puntos" rows="6" placeholder="Ejemplo:
+0,1
+1,3
+2,2"></textarea>
+            <button id="construir">Construir polinomio</button>
+        </div>
+
+        <section class="resultado">
+            <h2>Construcción paso a paso</h2>
+            <div id="pasos"></div>
+            <div id="polinomio" class="final"></div>
+
+            <div class="evaluacion">
+                <h3>Evaluar polinomio</h3>
+                <label>
+                    Sustituir x =
+                    <input type="number" id="xEval" step="any" placeholder="Ej: 1.5">
+                </label>
+                <button id="evaluar" disabled>Evaluar P(x)</button>
+                <div id="evalPasos"></div>
+                <div id="evalResultado" class="final"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="lagrange.js"></script>
+</body>
+
+</html>

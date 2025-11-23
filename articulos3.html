@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interpolación de Newton</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" defer></script>
+
+</head>
+
+<body>
+    <header>
+        <h1>Interpolación de Newton</h1>
+        <nav><a href="index.html">⬅ Volver al inicio</a></nav>
+        <p>Construye el polinomio con diferencias divididas y evalúalo en el x que elijas</p>
+    </header>
+
+    <section class="concepto">
+        <h2>Fundamentos</h2>
+        <p>
+            El polinomio de Newton es una técnica de interpolación que permite construir un polinomio de grado
+            \(n - 1\) que pasa exactamente por \(n\) puntos conocidos. Se basa en el uso de
+            <strong>diferencias divididas</strong> y en la multiplicación de factores consecutivos
+            \((x - x_0), (x - x_1), \dots, (x - x_{k-1})\).
+        </p>
+
+        <ul>
+            <li>
+                <strong>Coeficientes:</strong> Los coeficientes del polinomio se obtienen de las diferencias
+                divididas:<br>
+
+
+                \[
+                a_k = f[x_0, x_1, \dots, x_k]
+                \]
+
+
+            </li>
+            <li>
+                <strong>Polinomio:</strong> La forma general del polinomio de Newton es:<br>
+                \[P(x) = a_0+ a_1(x - x_0)+ a_2(x - x_0)(x - x_1)+ a_3(x - x_0)(x - x_1)(x - x_2)+ \dots\]
+            </li>
+            <li>
+                <strong>Diferencias divididas:</strong> Se calculan de forma recursiva:<br>
+
+                \[
+                f[x_0, x_1, \dots, x_k] =
+                \frac{f[x_1, \dots, x_k] - f[x_0, \dots, x_{k-1}]}{x_k - x_0}
+                \]
+
+
+            </li>
+        </ul>
+
+        <p>
+            En resumen, el polinomio de Newton se construye paso a paso, comenzando con el valor inicial
+            \(y_0 = f(x_0)\), y añadiendo términos que contienen las diferencias divididas y los factores
+            \((x - x_i)\). Esto lo convierte en una herramienta útil para aproximar funciones y analizar datos
+            numéricos.
+        </p>
+    </section>
+
+
+
+
+    <main class="calc">
+        <div class="inputs">
+            <h3>Ingresa los puntos</h3>
+            <p><strong>Formato:</strong> x,y (uno por línea)</p>
+            <textarea id="puntos" rows="6" placeholder="Ejemplo:
+0,1
+1,3
+2,2"></textarea>
+            <button id="construir">Construir polinomio</button>
+        </div>
+
+        <section class="resultado">
+            <h2>Construcción paso a paso</h2>
+            <div id="pasos"></div>
+            <div id="polinomio" class="final"></div>
+
+            <div class="evaluacion">
+                <h3>Evaluar polinomio</h3>
+                <label>
+                    Sustituir x =
+                    <input type="number" id="xEval" step="any" placeholder="Ej: 1.5" />
+                </label>
+                <button id="evaluar" disabled>Evaluar P(x)</button>
+                <div id="evalPasos"></div>
+                <div id="evalResultado" class="final"></div>
+            </div>
+        </section>
+    </main>
+    <script src="newton.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,307 @@
+/* ===========================
+   Fondo general y tipografía
+   =========================== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: #000;
+    /* Fondo negro */
+    color: #f0f0f0;
+    /* Texto claro */
+}
+
+/* ===========================
+   Encabezado
+   =========================== */
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(to right, #023e8a, #0077b6);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+header h1 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+    color: #00b4d8;
+}
+
+header p {
+    font-size: 1.2em;
+    color: #d0f0ff;
+}
+
+/* ===========================
+   Botones de sección
+   =========================== */
+.botones {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 50px auto;
+    /* centrado vertical y horizontal */
+    max-width: 800px;
+    /* límite de ancho */
+    padding: 0 20px;
+    /* espacio interno a los lados */
+}
+
+
+.botones button {
+    padding: 15px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    background-color: #0077b6;
+    transition: background 0.3s ease;
+}
+
+.botones button:hover {
+    background-color: #00b4d8;
+}
+
+/* ===========================
+   Footer
+   =========================== */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 20px;
+    background-color: #111;
+    color: #aaa;
+    font-size: 0.9em;
+    text-align: left;
+    border-top: 1px solid #333;
+}
+
+/* ===========================
+   Redes sociales
+   =========================== */
+.redes-sociales {
+    background-color: #111;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+    border-top: 1px solid #333;
+}
+
+.redes-sociales h2 {
+    color: #00b4d8;
+    margin-bottom: 20px;
+}
+
+.iconos {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.icon {
+    display: inline-block;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 20px;
+    color: white;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.icon:hover {
+    transform: scale(1.1);
+}
+
+.youtube {
+    background-color: #ff0000;
+}
+
+.instagram {
+    background-color: #e1306c;
+}
+
+.enlace {
+    background-color: #00b4d8;
+}
+
+/* ===========================
+   Sección de concepto
+   =========================== */
+.concepto {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #111;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 180, 216, 0.2);
+    line-height: 1.6;
+}
+
+.concepto h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #00b4d8;
+    text-align: center;
+}
+
+.concepto p {
+    margin-bottom: 16px;
+    font-size: 1.1em;
+    text-align: justify;
+}
+
+.concepto ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+.concepto li {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+/* ===========================
+   Calculadora
+   =========================== */
+.calc {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+
+.inputs {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 0 10px rgba(0, 180, 216, 0.2);
+}
+
+.inputs h3 {
+    margin-top: 0;
+    color: #00b4d8;
+}
+
+.inputs label {
+    display: block;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.inputs input,
+textarea,
+.evaluacion input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #0d0d0d;
+    color: #f0f0f0;
+    font-size: 1em;
+    resize: vertical;
+}
+
+/* Botones */
+button,
+#construir,
+#evaluar,
+#resolver {
+    width: 100%;
+    padding: 12px;
+    margin-top: 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(to right, #00b4d8, #0077b6);
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover,
+#construir:hover,
+#evaluar:hover,
+#resolver:hover {
+    transform: scale(1.03);
+}
+
+#evaluar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ===========================
+   Resultados y pasos
+   =========================== */
+.resultado {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 0 10px rgba(0, 180, 216, 0.2);
+}
+
+.resultado h2,
+.evaluacion h3 {
+    margin-top: 0;
+    color: #00b4d8;
+    font-size: 1.5em;
+}
+
+#pasos,
+#evalPasos {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.paso {
+    background: #0d0d0d;
+    border-left: 4px solid #00b4d8;
+    padding: 12px;
+    border-radius: 8px;
+    line-height: 1.55;
+    font-size: 1em;
+}
+
+.final {
+    margin-top: 16px;
+    padding: 12px;
+    background: #0d0d0d;
+    border-left: 4px solid #90e0ef;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.2em;
+    color: #90e0ef;
+}
+
+/* ===========================
+   Tabla de diferencias divididas
+   =========================== */
+.tabla-newton {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    background: #0d0d0d;
+    color: #f0f0f0;
+}
+
+.tabla-newton th,
+.tabla-newton td {
+    border: 1px solid #444;
+    padding: 8px 10px;
+    text-align: center;
+}
+
+.tabla-newton th {
+    background: #0077b6;
+    color: #fff;
+}
